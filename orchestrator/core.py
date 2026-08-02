@@ -1,6 +1,8 @@
+
 import litellm
-from typing import List, Callable, Dict, Any
+
 from orchestrator.memory import SharedMemory
+
 
 class Agent:
     def __init__(self, name: str, system_prompt: str, memory: SharedMemory, model: str = "gpt-4o-mini"):
@@ -40,7 +42,7 @@ class Agent:
 class Orchestrator:
     def __init__(self, memory_path: str = "swarm.db"):
         self.memory = SharedMemory(memory_path)
-        self.agents: Dict[str, Agent] = {}
+        self.agents: dict[str, Agent] = {}
         
     def add_agent(self, name: str, system_prompt: str, model: str = "gpt-4o-mini") -> Agent:
         agent = Agent(name, system_prompt, self.memory, model)

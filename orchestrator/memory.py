@@ -1,6 +1,9 @@
-import sqlite3
+from __future__ import annotations
+
 import json
-from typing import List, Dict, Any
+import sqlite3
+from typing import Any
+
 
 class SharedMemory:
     def __init__(self, db_path: str = ":memory:"):
@@ -36,14 +39,14 @@ class SharedMemory:
                 )
             ''')
             
-    def add_message(self, agent_name: str, role: str, content: str, metadata: Dict[str, Any] = None):
+    def add_message(self, agent_name: str, role: str, content: str, metadata: dict[str, Any] | None = None):
         with self._get_connection() as conn:
             conn.execute(
                 "INSERT INTO messages (agent_name, role, content, metadata) VALUES (?, ?, ?, ?)",
                 (agent_name, role, content, json.dumps(metadata or {}))
             )
             
-    def get_messages(self, limit: int = 100) -> List[Dict]:
+    def get_messages(self, limit: int = 100) -> list[dict]:
         with self._get_connection() as conn:
             conn.row_factory = sqlite3.Row
             rows = conn.execute(

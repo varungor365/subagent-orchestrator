@@ -1,7 +1,8 @@
-import pytest
-from unittest.mock import patch, MagicMock
+from unittest.mock import MagicMock, patch
+
+from orchestrator.core import Agent
 from orchestrator.memory import SharedMemory
-from orchestrator.core import Orchestrator, Agent
+
 
 def test_shared_memory():
     mem = SharedMemory(":memory:")
